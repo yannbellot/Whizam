@@ -74,11 +74,20 @@ export function documentInfo(source, catalog, text = '') {
   if (!Number.isFinite(info.order ?? 0)) throw new Error('Invalid documentation order: ' + source)
   return info
 }
-export function isPublished(source, catalog, info) {
+export function isPublished(source, catalog, info, includeProjectProgress = true) {
+  if (
+    !includeProjectProgress &&
+    (info.kind === 'project' ||
+      info.section[0] === follow ||
+      info.stage ||
+      source === 'ROADMAP.md' ||
+      source === 'docs/project-state.md')
+  )
+    return false
   if (catalog.organization) return info.kind !== 'history' && info.published !== false
   return (catalog.publishDocs === true && source.startsWith('docs/')) || !catalog.archives?.[source]
 }
-export function navigation(pages, documents, catalog) {
+export function navigation(pages, documents, catalog, includeProjectProgress = true) {
   const stages = catalog.organization?.stages ?? []
   const ids = new Set()
   const titles = new Set()
@@ -118,11 +127,12 @@ export function navigation(pages, documents, catalog) {
     }
     add(parts, { title: info.label, target, order: info.order ?? 0 })
   }
-  add([follow, 'Étapes du projet'], {
-    title: 'Vue des étapes',
-    target: '_portal/steps.md',
-    order: -1,
-  })
+  if (includeProjectProgress)
+    add([follow, 'Étapes du projet'], {
+      title: 'Vue des étapes',
+      target: '_portal/steps.md',
+      order: -1,
+    })
   const rank = (title, parents) => {
     if (!parents.length) return [userGuide, follow, technical].indexOf(title)
     if (parents.length === 1) return sections[parents[0]].indexOf(title)

@@ -28,12 +28,12 @@ jobs:
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v5
-      - run: npm run docs:translations:check
+      - run: npm run docs:translations:check -- --public
       - name: Build and export documentation
         env:
           DOCS_URL: ${{ steps.pages.outputs.base_url }}/
         run: npm run docs:export -- "$DOCS_URL"
-      - run: npm run docs:check
+      - run: npm run docs:check -- --public
       - name: Locate exported site
         id: site
         run: node -e 'const fs=require("node:fs");const m=JSON.parse(fs.readFileSync(".runtime.local/documentation/export.json"));fs.appendFileSync(process.env.GITHUB_OUTPUT,"path=whizam-kit/"+m.site+"\n")'

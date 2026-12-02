@@ -78,7 +78,7 @@ export async function exportSite(source, destination, siteUrl) {
 async function main() {
   const siteUrl = publicationUrl(process.argv[2])
   const root = fileURLToPath(new URL('..', import.meta.url))
-  const manifest = await build(root)
+  const manifest = await build(root, { includeProjectProgress: false })
   const base = path.join(root, '.runtime.local/documentation')
   const destination = path.join(base, 'export-' + randomUUID())
   await exportSite(path.join(base, manifest.site), destination, siteUrl)

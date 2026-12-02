@@ -6,7 +6,14 @@ import { createHash } from 'node:crypto'
 import { safe } from './documentation.mjs'
 import { documentInfo, isPublished } from './documentation-navigation.mjs'
 export const sourceHash = (text) => createHash('sha256').update(text).digest('hex')
-export async function loadTranslations(root, sources, catalog, diagnostics, locale = 'en') {
+export async function loadTranslations(
+  root,
+  sources,
+  catalog,
+  diagnostics,
+  locale = 'en',
+  includeProjectProgress = true,
+) {
   if (!validLocale(locale)) throw new Error('Invalid documentation language')
   const translated = new Map()
   const preference = await readDocumentationPreference(root)
@@ -22,7 +29,7 @@ export async function loadTranslations(root, sources, catalog, diagnostics, loca
     throw new Error('Invalid translation registry')
   for (const [file, text] of sources) {
     const info = documentInfo(file, catalog, text)
-    if (!isPublished(file, catalog, info)) continue
+    if (!isPublished(file, catalog, info, includeProjectProgress)) continue
     const sourceLanguage = info.language ?? 'fr'
     if (!validLocale(sourceLanguage))
       throw new Error('Invalid canonical documentation language: ' + file)
@@ -161,7 +168,7 @@ export function localizeNavigation(nav) {
     ),
   )
 }
-export const englishHome = (link) => `# Welcome to Whizam
+export const englishHome = (link, includeProjectProgress = true) => `# Welcome to Whizam
 
 Shape your web project, from your first idea to a version you can explore and improve.
 
@@ -175,7 +182,7 @@ Whizam also helps with roadmap planning, version management and updates, with so
 
 - Discovering Whizam? ${link('docs/guide-whizam/index.md', 'Discover the kit')}.
 - Starting a project? ${link('docs/guide-whizam/index.md', 'Prepare your kit')}.
-- Resuming a project? ${link('docs/project-state.md', 'Check project progress')}.
+${includeProjectProgress ? `- Resuming a project? ${link('docs/project-state.md', 'Check project progress')}.\n` : ''}
 
 ## Start a new project
 
@@ -196,7 +203,7 @@ Whizam also helps with roadmap planning, version management and updates, with so
 
 A new kit has no business content in the application or Storybook. You can already explore its guides and progress templates.
 
-${link('docs/guide-whizam/index.md', 'User guide')} · ${link('docs/project-state.md', 'Project progress')} · ${link('TECHNICAL-GUIDE.md', 'Technical documentation')} · ${link('docs/guide-whizam/partager-projet.md', 'Sharing your project')} · ${link('docs/licence-reutilisation.md', 'License and reuse')}
+${link('docs/guide-whizam/index.md', 'User guide')}${includeProjectProgress ? ` · ${link('docs/project-state.md', 'Project progress')}` : ''} · ${link('TECHNICAL-GUIDE.md', 'Technical documentation')} · ${link('docs/guide-whizam/partager-projet.md', 'Sharing your project')} · ${link('docs/licence-reutilisation.md', 'License and reuse')}
 `
 export function englishSteps(stages, stageSources, documents) {
   return (

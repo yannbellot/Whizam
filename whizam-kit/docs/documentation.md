@@ -1,8 +1,10 @@
 # Consulter et maintenir la documentation
 
-Le portail Zensical présente les guides, le suivi du projet et les références techniques à partir des fichiers Markdown du kit. Pour consulter les contenus, choisir l’une des quatre entrées : **Accueil**, **Guide d’utilisation**, **Suivi de projet** ou **Documentation technique**. Le [guide d’utilisation](guide-whizam/index.md) accompagne la prise en main ; cette page explique comment préparer, classer, traduire et vérifier les documents.
+Le portail Zensical local présente les guides, le suivi du projet et les références techniques à partir des fichiers Markdown du kit. Pour consulter les contenus, choisir l’une des quatre entrées : **Accueil**, **Guide d’utilisation**, **Suivi de projet** ou **Documentation technique**. Le [guide d’utilisation](guide-whizam/index.md) accompagne la prise en main ; cette page explique comment préparer, classer, traduire et vérifier les documents.
 
 Le suivi rassemble l’état courant, la roadmap et les étapes réelles du projet. Dans un kit neuf, ses modèles restent non initialisés. La documentation technique est organisée en six domaines : architecture et données, installation et exploitation, sécurité et configuration privée, design system, assistants et automatisations, maintenance documentaire.
+
+L’export pour GitHub Pages contient les guides et références techniques. Les fichiers de suivi restent dans le dépôt et se consultent dans le portail local.
 
 Les instructions internes des agents restent dans les sources, indépendamment de leur publication. Les historiques sont conservés hors du portail et de sa recherche. Les guides actifs sont consultables sans brief métier ; Application, Storybook et Documentation restent trois services distincts.
 

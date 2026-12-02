@@ -687,7 +687,7 @@
     {
       "file": "config/documentation/github-pages.yml",
       "mode": 420,
-      "sha256": "70dc0fdc30f3fdaa45cec26d68c16356ce71dd68814e794c1b962c538c642641"
+      "sha256": "67ab4d30e90ffe103420dce938904bc8d73e91066bf176a76571809adac9794f"
     },
     {
       "file": "config/documentation/overrides/main.html",
@@ -1216,7 +1216,7 @@
     },
     {
       "file": "docs/documentation.md",
-      "sha256": "4a71377f7b936eeebfbdf423630175fd1b4c64d69f631175b1b48e9a09072187",
+      "sha256": "0d431498cdf9416d9892fd09c99faf9f19b72bb1f3d221b103103710197cc91d",
       "mode": 420
     },
     {
@@ -5426,7 +5426,7 @@
     },
     {
       "file": "scripts/check-documentation-translations.mjs",
-      "sha256": "513cc65c07d733702a04f063c1282d1de94c1883edc3c24c7135d31c6aaf4e41",
+      "sha256": "41d8bcdda2a4f4ff48020a0dcd5ef100c6bc3ddb5b483c10a3d7c9d836919c3e",
       "mode": 420
     },
     {
@@ -5662,16 +5662,16 @@
     {
       "file": "scripts/documentation-export.mjs",
       "mode": 420,
-      "sha256": "0f5cf92775ade96200213b12e0c77afad4e3dc8ca44354a20854d46f83530504"
+      "sha256": "84774e02ec90fbe3431d52de4a6642226558b585b59a3f2f34327edb6cfc8415"
     },
     {
       "file": "scripts/documentation-languages.mjs",
-      "sha256": "8117b2b65b69fd1408d150f17aeea14127ea57f22ec1bed4517dddbde0967445",
+      "sha256": "fd8ff8a8d86dd274200674be368835234fa1549055a9cca289f7260431a4847f",
       "mode": 420
     },
     {
       "file": "scripts/documentation-navigation.mjs",
-      "sha256": "264a5e91fe9a63d476f0805538db6cb45e023e207238ec9e694444bcc0f34bb1",
+      "sha256": "1c96d343072aa167f766ef9a8a8efa5706d48b20bd3c22d6ad360ceedeebeb1b",
       "mode": 420
     },
     {
@@ -5696,7 +5696,7 @@
     },
     {
       "file": "scripts/documentation.mjs",
-      "sha256": "a9a50762f2b56a71619492d69c8bfd8c902ed62cb9479eba10b1337526583ddf",
+      "sha256": "7ad0b540e2b229bb128d7496725a38aa5ce1432d4887c5e48f5bc07f7511dfc3",
       "mode": 420
     },
     {
@@ -6901,7 +6901,7 @@
     },
     {
       "file": "tests/documentation.test.mjs",
-      "sha256": "68274f8052742d8d094292c7f611476975015fc5405ada9d14aad107f76eac6b",
+      "sha256": "a6472cea0ac59b60ba20eac8cb12420dfc3913e4b67725df6753c9efa0a87a17",
       "mode": 420
     },
     {
@@ -7431,7 +7431,7 @@
     },
     {
       "file": "translations/en/docs/documentation.md",
-      "sha256": "02e7f84fc53150d6f11277316142813975db69060acd9b905fd3bfcafcf97867",
+      "sha256": "c82f30954d23314319b54af2319a49d04b9096fe86a6610d24eab527322125cd",
       "mode": 420
     },
     {
@@ -7536,7 +7536,7 @@
     },
     {
       "file": "translations/en/registry.json",
-      "sha256": "68cde60ed1e33f3951fe3a6fca7f404aefb80b41e1a29e32f2b8aeb2f1f3bb46",
+      "sha256": "588f93761e53877539951f9102a49427682236b06ee94141cbfb997c8cc4b215",
       "mode": 420
     },
     {

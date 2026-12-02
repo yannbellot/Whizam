@@ -1,8 +1,10 @@
 # Consulting and maintaining documentation
 
-The Zensical portal presents guides, project progress and technical references from the kit’s Markdown files. To read content, choose one of four entries: **Home**, **User guide**, **Project progress** or **Technical documentation**. The [user guide](guide-whizam/index.md) supports getting started; this page explains how to prepare, classify, translate and check documents.
+The local Zensical portal presents guides, project progress and technical references from the kit’s Markdown files. To read content, choose one of four entries: **Home**, **User guide**, **Project progress** or **Technical documentation**. The [user guide](guide-whizam/index.md) supports getting started; this page explains how to prepare, classify, translate and check documents.
 
 Project progress collects the current state, roadmap and actual project stages. In a new kit, these templates remain uninitialized. Technical documentation has six domains: architecture and data, installation and operations, security and private configuration, design system, assistants and automation, documentation maintenance.
+
+The GitHub Pages export contains guides and technical references. Project progress files remain in the repository and can be read in the local portal.
 
 Internal agent instructions remain in sources independently of publication. Histories are preserved outside the portal and search. Active guides can be consulted without a business brief; Application, Storybook and Documentation remain three separate services.
 

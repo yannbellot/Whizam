@@ -1,7 +1,9 @@
 import { collectAll } from './documentation.mjs'
 import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('..', import.meta.url))
-const states = (await collectAll(root)).map(([, state]) => state)
+const states = (
+  await collectAll(root, { includeProjectProgress: process.argv[2] !== '--public' })
+).map(([, state]) => state)
 const incomplete = states.flatMap((state) =>
   state.diagnostics.filter((d) => d.locale && d.required !== false),
 )

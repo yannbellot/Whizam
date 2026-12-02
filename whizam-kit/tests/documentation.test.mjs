@@ -5,6 +5,7 @@ import path from 'node:path'
 import os from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { collect, safe, ensureNotFoundSkipTarget } from '../scripts/documentation.mjs'
+import { sourceHash } from '../scripts/documentation-languages.mjs'
 import { tomlNavigation } from '../scripts/documentation-navigation.mjs'
 test('404 skip links reach one focusable content heading without changing localized text', () => {
   for (const label of ['Aller au contenu', 'Skip to content']) {
@@ -213,6 +214,76 @@ test('project tracking has explicit labels and order without changing its canoni
     await fs.readFile(path.join(root, 'ROADMAP.md'), 'utf8'),
     '# Roadmap du projet\nNon initialisé',
   )
+})
+test('public preparation excludes project progress in both languages before generating search inputs', async (t) => {
+  const { root, catalog, save } = await organized(t)
+  catalog.organization.stages = [{ id: 'release', title: 'STAGE_SENTINEL' }]
+  catalog.organization.documents['docs/section.md'] = {
+    kind: 'guide',
+    section: ['Suivi de projet'],
+  }
+  catalog.organization.documents['docs/decisions/technical.md'] = {
+    kind: 'guide',
+    section: ['Documentation technique', 'Architecture et données'],
+  }
+  await save()
+  await fs.mkdir(path.join(root, 'docs/decisions'))
+  await fs.mkdir(path.join(root, 'docs/work-items'))
+  await fs.mkdir(path.join(root, 'translations/fr/docs'), { recursive: true })
+  await fs.mkdir(path.join(root, 'translations/en/docs'), { recursive: true })
+  const guide =
+    '# Guide\n[État](project-state.md)\n[Preuve](work-items/proof.json)\n[Source](../translations/fr/docs/section.md)'
+  for (const [file, contents] of [
+    ['ROADMAP.md', '# Roadmap\nROADMAP_SENTINEL'],
+    ['docs/project-state.md', '# État courant\nSTATE_SENTINEL'],
+    ['docs/section.md', '# Suivi\nSECTION_SENTINEL'],
+    ['docs/work-items/new.md', '# À classer\nITEM_SENTINEL'],
+    ['docs/work-items/proof.json', 'PROOF_SENTINEL'],
+    ['translations/fr/docs/section.md', '# Suivi\nTRANSLATION_SENTINEL'],
+    ['docs/decisions/technical.md', '# Décision technique'],
+    ['docs/guide.md', guide],
+    [
+      'translations/en/docs/guide.md',
+      '# Guide\n[Status](project-state.md)\n[Evidence](work-items/proof.json)\n[Source](../translations/fr/docs/section.md)',
+    ],
+    [
+      'translations/en/registry.json',
+      JSON.stringify({
+        version: 1,
+        documents: { 'docs/guide.md': { sourceHash: sourceHash(guide) } },
+      }),
+    ],
+  ])
+    await fs.writeFile(path.join(root, file), contents)
+
+  const local = await collect(root)
+  assert.ok(local.outputs.has('_portal/steps.md'))
+  assert.ok(local.pages.has('docs/project-state.md'))
+  assert.ok(local.pages.has('docs/work-items/new.md'))
+  assert.match([...local.outputs.values()].join(''), /PROOF_SENTINEL/)
+  for (const locale of ['fr', 'en']) {
+    const state = await collect(root, locale, { includeProjectProgress: false })
+    assert.ok(state.outputs.has('docs/guide.md'))
+    assert.ok(state.outputs.has('docs/decisions/technical.md'))
+    for (const file of [
+      'ROADMAP.md',
+      'docs/project-state.md',
+      'docs/section.md',
+      'docs/work-items/new.md',
+      '_portal/steps.md',
+    ])
+      assert.ok(!state.outputs.has(file), file)
+    assert.doesNotMatch(JSON.stringify(state.nav), /Suivi de projet|Project progress/)
+    assert.doesNotMatch(
+      state.outputs.get('index.md').toString(),
+      /Suivi de projet|Project progress/,
+    )
+    assert.doesNotMatch([...state.outputs.values()].join(''), /SENTINEL/)
+    const renderedGuide = state.outputs.get('docs/guide.md').toString()
+    assert.match(renderedGuide, /document non publié|unpublished document/)
+    assert.doesNotMatch(renderedGuide, /\]\(/)
+    assert.ok(!state.diagnostics.some((issue) => issue.file === 'docs/section.md'))
+  }
 })
 test('real project stages group current preparations, reviews and decisions in explicit order', async (t) => {
   const { root, catalog, save } = await organized(t)

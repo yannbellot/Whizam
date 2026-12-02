@@ -48,7 +48,7 @@ export async function safe(root, relative) {
   }
   return p
 }
-export async function collect(root, locale = 'fr') {
+export async function collect(root, locale = 'fr', { includeProjectProgress = true } = {}) {
   if (!validLocale(locale)) throw new Error('Invalid documentation language')
   const catalog = JSON.parse(
     await fs.readFile(await safe(root, 'config/documentation/catalog.json'), 'utf8'),
@@ -77,7 +77,14 @@ export async function collect(root, locale = 'fr') {
   }
   await walk('')
   const originals = new Map(sources)
-  const translations = await loadTranslations(root, sources, catalog, diagnostics, locale)
+  const translations = await loadTranslations(
+    root,
+    sources,
+    catalog,
+    diagnostics,
+    locale,
+    includeProjectProgress,
+  )
   for (const [file, translation] of translations) sources.set(file, translation)
 
   const slug = (s) =>
@@ -112,7 +119,7 @@ export async function collect(root, locale = 'fr') {
   )
   const pages = new Map(
     [...sources.keys()]
-      .filter((f) => isPublished(f, catalog, documents.get(f)))
+      .filter((f) => isPublished(f, catalog, documents.get(f), includeProjectProgress))
       .map((f) => [f, f === 'README.md' ? 'index.md' : f]),
   )
   if (new Set(pages.values()).size !== pages.size) throw new Error('Documentation route collision')
@@ -178,7 +185,11 @@ export async function collect(root, locale = 'fr') {
             })
         }
         replacement = path.posix.relative(path.posix.dirname(target), pages.get(source)) + fragment
-      } else if (sources.has(source) || catalog.archives?.[source]) {
+      } else if (
+        sources.has(source) ||
+        catalog.archives?.[source] ||
+        (!includeProjectProgress && excludedProjectResource(source, documents, pages))
+      ) {
         rendered = rendered.replace(
           whole,
           label.replace(/^!?\[|\]$/g, '') +
@@ -271,36 +282,38 @@ export async function collect(root, locale = 'fr') {
   let nav
   if (catalog.organization) {
     if (sources.has('_portal/steps.md')) throw new Error('Reserved documentation route')
-    const stages = catalog.organization.stages ?? []
-    const stageSources = [...pages].filter(([source]) => documents.get(source).stage)
-    const steps = stages.length
-      ? '# Étapes du projet\n\n' +
-        [...stages]
-          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.title.localeCompare(b.title, 'fr'))
-          .map(
-            (stage) =>
-              '## ' +
-              stage.title +
-              '\n\n' +
-              (stageSources
-                .filter(([source]) => documents.get(source).stage === stage.id)
-                .map(
-                  ([source, target]) =>
-                    '- [' +
-                    documents.get(source).label +
-                    '](' +
-                    path.posix.relative('_portal', target) +
-                    ')',
-                )
-                .join('\n') || 'Aucun document pour cette étape.'),
-          )
-          .join('\n\n') +
-        '\n'
-      : '# Étapes du projet\n\nAucune étape définie. La roadmap accueillera les étapes du projet après son cadrage.\n'
-    outputs.set(
-      '_portal/steps.md',
-      Buffer.from(locale === 'en' ? englishSteps(stages, stageSources, documents) : steps),
-    )
+    if (includeProjectProgress) {
+      const stages = catalog.organization.stages ?? []
+      const stageSources = [...pages].filter(([source]) => documents.get(source).stage)
+      const steps = stages.length
+        ? '# Étapes du projet\n\n' +
+          [...stages]
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.title.localeCompare(b.title, 'fr'))
+            .map(
+              (stage) =>
+                '## ' +
+                stage.title +
+                '\n\n' +
+                (stageSources
+                  .filter(([source]) => documents.get(source).stage === stage.id)
+                  .map(
+                    ([source, target]) =>
+                      '- [' +
+                      documents.get(source).label +
+                      '](' +
+                      path.posix.relative('_portal', target) +
+                      ')',
+                  )
+                  .join('\n') || 'Aucun document pour cette étape.'),
+            )
+            .join('\n\n') +
+          '\n'
+        : '# Étapes du projet\n\nAucune étape définie. La roadmap accueillera les étapes du projet après son cadrage.\n'
+      outputs.set(
+        '_portal/steps.md',
+        Buffer.from(locale === 'en' ? englishSteps(stages, stageSources, documents) : steps),
+      )
+    }
     const homeLink = (source, label) =>
       pages.has(source) ? `[${label}](${pages.get(source)})` : label
     const home = `<a id="documentation-du-projet"></a>
@@ -376,15 +389,17 @@ Votre projet terminé, vous pourrez le **partager à une équipe technique** en 
 ## Consulter la documentation
 
 - ${homeLink('docs/guide-whizam/index.md', 'Guide d’utilisation')} — Préparer le kit, travailler avec l’agent et vérifier les résultats.
-- ${homeLink('docs/project-state.md', 'Suivi de projet')} — Retrouver les contenus, les choix de conception et le suivi du projet.
-- ${homeLink('TECHNICAL-GUIDE.md', 'Documentation technique')} — Comprendre le fonctionnement technique et l’exploitation du projet.
+${includeProjectProgress ? `- ${homeLink('docs/project-state.md', 'Suivi de projet')} — Retrouver les contenus, les choix de conception et le suivi du projet.\n` : ''}- ${homeLink('TECHNICAL-GUIDE.md', 'Documentation technique')} — Comprendre le fonctionnement technique et l’exploitation du projet.
 - ${homeLink('docs/guide-whizam/partager-projet.md', 'Partager votre projet')} — Préparer la transmission et la mise en ligne du projet.
 - ${homeLink('docs/licence-reutilisation.md', 'Licence et réutilisation')} — Comprendre la licence MIT du kit et les mentions à conserver.
 `
     // L’accueil du portail est une vue ; README reste une source unique sans copie éditable.
     if (pages.has('README.md')) throw new Error('README must be classified outside the portal home')
-    outputs.set('index.md', Buffer.from(locale === 'en' ? englishHome(homeLink) : home))
-    nav = navigation(pages, documents, catalog)
+    outputs.set(
+      'index.md',
+      Buffer.from(locale === 'en' ? englishHome(homeLink, includeProjectProgress) : home),
+    )
+    nav = navigation(pages, documents, catalog, includeProjectProgress)
   }
   if (!['fr', 'en'].includes(locale)) {
     const presentation = await localePresentation(root, locale)
@@ -464,6 +479,13 @@ Votre projet terminé, vous pourrez le **partager à une équipe technique** en 
     identity,
   }
 }
+function excludedProjectResource(source, documents, pages) {
+  const canonical = source.replace(/^translations\/[^/]+\//, '')
+  return (
+    /^docs\/(?:work-items|reviews)\//.test(canonical) ||
+    (documents.has(canonical) && !pages.has(canonical))
+  )
+}
 async function run(args, cwd) {
   await new Promise((resolve, reject) => {
     const child = spawn('docker', args, { cwd, stdio: 'inherit', shell: false })
@@ -484,9 +506,12 @@ export function ensureNotFoundSkipTarget(html) {
     throw new Error('Unexpected 404 content target; review the documentation theme')
   return html.replace('<h1>', target)
 }
-async function performBuild(root) {
+const manifestName = ({ includeProjectProgress = true } = {}) =>
+  includeProjectProgress ? 'current.json' : 'public.json'
+
+async function performBuild(root, options) {
   await synchronize(root)
-  const localizedStates = await collectAll(root)
+  const localizedStates = await collectAll(root, options)
   const state = localizedStates[0][1],
     base = path.join(root, '.runtime.local/documentation')
   await fs.mkdir(base, { recursive: true })
@@ -604,13 +629,13 @@ async function performBuild(root) {
     site: path.relative(base, path.join(attempt, 'site')),
   }
   await fs.writeFile(path.join(base, 'next.json'), JSON.stringify(manifest, null, 2))
-  await fs.rename(path.join(base, 'next.json'), path.join(base, 'current.json'))
+  await fs.rename(path.join(base, 'next.json'), path.join(base, manifestName(options)))
   console.log(
     `Documentation: ${state.outputs.size} pages/resources per locale; ${manifest.diagnostics.length} diagnostics across published languages.`,
   )
   return manifest
 }
-export async function build(root) {
+export async function build(root, options) {
   const base = path.join(root, '.runtime.local/documentation')
   await fs.mkdir(base, { recursive: true })
   for (const dir of ['.runtime.local', '.runtime.local/documentation'])
@@ -621,19 +646,25 @@ export async function build(root) {
     throw new Error('Documentation build active or interrupted; inspect build.lock')
   })
   try {
-    return await performBuild(root)
+    return await performBuild(root, options)
   } finally {
     await fs.rmdir(lock)
   }
 }
-export async function check(root) {
-  const localizedStates = await collectAll(root)
+export async function check(root, options) {
+  const localizedStates = await collectAll(root, options)
   const state = localizedStates[0][1]
   const current = JSON.parse(
-    await fs.readFile(path.join(root, '.runtime.local/documentation/current.json'), 'utf8'),
+    await fs.readFile(
+      path.join(root, '.runtime.local/documentation', manifestName(options)),
+      'utf8',
+    ),
   )
   if (current.digest !== hash(localizedStates.map(([, state]) => state.digest).join('')))
-    throw new Error('Documentation outdated: run docs:build')
+    throw new Error(
+      'Documentation outdated: run ' +
+        (options?.includeProjectProgress === false ? 'docs:export' : 'docs:build'),
+    )
   return state
 }
 async function serve(root, port) {
@@ -742,7 +773,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const action = process.argv[2]
   if (action === 'build') await build(root)
   else if (action === 'check') {
-    await check(root)
+    await check(root, { includeProjectProgress: process.argv[3] !== '--public' })
     console.log('Documentation current')
   } else if (action === 'prepare') {
     const state = await collect(root)
@@ -754,14 +785,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       ),
     )
   } else if (action === 'serve') await serve(root, Number(process.env.DOCS_PORT ?? 8000))
-  else throw new Error('Usage: documentation.mjs prepare|build|check|serve')
+  else throw new Error('Usage: documentation.mjs prepare|build|check [--public]|serve')
 }
 
-export async function collectAll(root) {
+export async function collectAll(root, options) {
   return Promise.all(
     publishedLocales(await readDocumentationPreference(root)).map(async (locale) => [
       locale,
-      await collect(root, locale),
+      await collect(root, locale, options),
     ]),
   )
 }
