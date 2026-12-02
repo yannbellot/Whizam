@@ -53,6 +53,10 @@ Le kit démarre **sans projet métier initialisé** : l’application est vide, 
 
 ## 1. Récupérer le kit
 
+**[Télécharger le ZIP](https://github.com/yannbellot/Whizam/archive/refs/heads/main.zip)** · [Voir le dépôt Whizam sur GitHub](https://github.com/yannbellot/Whizam)
+
+Décompressez l’archive et ouvrez le dossier `Whizam-main/whizam-kit/`.
+
 La méthode recommandée est de cloner le dépôt avec Git : elle préserve les fichiers cachés et les liens symboliques des skills.
 
 ```bash

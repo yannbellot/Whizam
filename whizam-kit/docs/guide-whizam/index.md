@@ -4,7 +4,9 @@ Pour commencer, vous avez besoin du **dossier du kit** et d’un assistant IA ca
 
 ## 1. Préparer votre dossier
 
-**Téléchargez le kit sur votre ordinateur**, puis placez-le dans le dossier de votre choix. Vous pouvez le renommer avec le nom de votre projet.
+**[Télécharger le ZIP](https://github.com/yannbellot/Whizam/archive/refs/heads/main.zip)** · [Voir le dépôt Whizam sur GitHub](https://github.com/yannbellot/Whizam)
+
+Décompressez l’archive, puis placez le dossier `Whizam-main/whizam-kit/` à l’emplacement de votre choix. Vous pouvez renommer `whizam-kit` avec le nom de votre projet.
 
 **Ouvrez ensuite ce dossier dans Claude Code ou Codex**, en conservant l’ensemble de ses fichiers, y compris les fichiers cachés. Votre assistant pourra ainsi consulter les instructions du kit et travailler sur votre projet.
 

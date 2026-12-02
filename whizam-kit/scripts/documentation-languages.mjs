@@ -186,8 +186,8 @@ ${includeProjectProgress ? `- Resuming a project? ${link('docs/project-state.md'
 
 ## Start a new project
 
-1. **Download** the Whizam kit folder to your computer.
-2. **Open** it in your AI assistant, Claude or Codex.
+1. **[Download the ZIP](https://github.com/yannbellot/Whizam/archive/refs/heads/main.zip)** or [view the Whizam repository on GitHub](https://github.com/yannbellot/Whizam).
+2. Unzip the archive and open the \`Whizam-main/whizam-kit/\` folder in Claude Code or Codex.
 3. Share a **brief**, request a **fictional demonstration project** or ask the assistant to **guide you** through scoping your project.
 4. **Choose whether to use GitHub** to store and share project sources. The assistant can help create a repository or use an existing one, then send changes after each commit or only on request.
 

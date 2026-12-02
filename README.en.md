@@ -53,6 +53,10 @@ The kit starts **without an initialized product project**: the application is em
 
 ## 1. Get the kit
 
+**[Download the ZIP](https://github.com/yannbellot/Whizam/archive/refs/heads/main.zip)** · [View the Whizam repository on GitHub](https://github.com/yannbellot/Whizam)
+
+Unzip the archive and open the `Whizam-main/whizam-kit/` folder.
+
 Cloning the repository with Git is recommended: it preserves hidden files and skill symlinks.
 
 ```bash

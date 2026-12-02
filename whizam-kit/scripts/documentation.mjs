@@ -358,8 +358,8 @@ Whizam se présente sous forme de **dossier à télécharger** sur votre ordinat
 
 ### Démarrer un nouveau projet
 
-1. **Téléchargez** le dossier Whizam kit sur votre ordinateur.
-2. **Ouvrez** le dossier Whizam kit dans votre agent IA Claude ou Codex.
+1. **[Téléchargez le ZIP](https://github.com/yannbellot/Whizam/archive/refs/heads/main.zip)** ou [consultez le dépôt Whizam sur GitHub](https://github.com/yannbellot/Whizam).
+2. Décompressez l’archive et ouvrez le dossier \`Whizam-main/whizam-kit/\` dans Claude Code ou Codex.
 3. Une fois le dossier du kit ouvert dans votre assistant, vous pouvez transmettre à Whizam vos instructions : un **brief**, une demande de **projet démo fictif** pour tester le kit ou vous laisser **guider par l’assistant** qui vous accompagnera dans la définition du périmètre de votre projet.
 
 4. **Choisissez si vous souhaitez utiliser GitHub** pour conserver et partager les sources de votre projet. L’assistant peut vous accompagner pour créer un dépôt ou utiliser un dépôt existant, puis envoyer vos modifications après chaque commit ou uniquement à votre demande.

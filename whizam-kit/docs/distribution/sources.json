@@ -1231,7 +1231,7 @@
     },
     {
       "file": "docs/guide-whizam/index.md",
-      "sha256": "4970183c39ff7dee7cd7199dbe6f86d924a5282c3bd5935134a245c709bcd2ca",
+      "sha256": "5789e8d5c670cfab66aa9f611ecdca4a8a53de0f5e1d7a599963be34cd92d274",
       "mode": 420
     },
     {
@@ -5666,7 +5666,7 @@
     },
     {
       "file": "scripts/documentation-languages.mjs",
-      "sha256": "fd8ff8a8d86dd274200674be368835234fa1549055a9cca289f7260431a4847f",
+      "sha256": "02b56c9707a9eac91a6a96b7121acff95dd8c93a1613c60ac6f2e251842c517b",
       "mode": 420
     },
     {
@@ -5696,7 +5696,7 @@
     },
     {
       "file": "scripts/documentation.mjs",
-      "sha256": "7ad0b540e2b229bb128d7496725a38aa5ce1432d4887c5e48f5bc07f7511dfc3",
+      "sha256": "b68ef7a354fe15c0ac60725043d87468ef3af04916af59f310cea1afc8883cdc",
       "mode": 420
     },
     {
@@ -7446,7 +7446,7 @@
     },
     {
       "file": "translations/en/docs/guide-whizam/index.md",
-      "sha256": "dfce6bba264d9f200712ee68c97f0e8fae5a4ae01697ec79863b4f09e51ee237",
+      "sha256": "9fc0117779d6589e66c2f54d5cbefe43980f8a6bb3bd5b7dcc5aed3bf031c3a8",
       "mode": 420
     },
     {
@@ -7536,7 +7536,7 @@
     },
     {
       "file": "translations/en/registry.json",
-      "sha256": "588f93761e53877539951f9102a49427682236b06ee94141cbfb997c8cc4b215",
+      "sha256": "8b40caef2f81dd01d09bff8c98b36e86b02353e5ca91efc0ec8436a058b8bf6b",
       "mode": 420
     },
     {

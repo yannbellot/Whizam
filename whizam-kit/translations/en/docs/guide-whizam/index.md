@@ -4,7 +4,9 @@ To begin, you need the **kit folder** and an AI assistant that can work with its
 
 ## 1. Prepare your folder
 
-**Download the kit to your computer**, then put it in the folder of your choice. You can rename it after your project.
+**[Download the ZIP](https://github.com/yannbellot/Whizam/archive/refs/heads/main.zip)** · [View the Whizam repository on GitHub](https://github.com/yannbellot/Whizam)
+
+Unzip the archive, then move the `Whizam-main/whizam-kit/` folder to a location of your choice. You can rename `whizam-kit` after your project.
 
 **Open this folder in Claude Code or Codex**, keeping all its files, including hidden files. Your assistant can then read the kit instructions and work on your project.
 
